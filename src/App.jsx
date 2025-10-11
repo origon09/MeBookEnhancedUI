@@ -1,27 +1,17 @@
-import React, { useState } from "react"; // <-- Add this import
 import "./App.css";
+import ActivityCard from "./components/ActivityCard";
+import GetProfiles from "./components/GetProfiles";
+import SectionBar from "./components/SectionBar";
+import SectionCard from "./components/SectionCard";
 
 function App() {
-  const [backendMessage, setBackendMessage] = useState("");
-
-  const handleButtonClick = () => {
-    fetch("http://localhost:8080/mebook/profiles")
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data);
-        setBackendMessage(data.message);
-      })
-      .catch(() => setBackendMessage("Error connecting to backend"));
-  };
-
   return (
     <>
-      {/* ...existing code... */}
       <div>
-        <button onClick={handleButtonClick}>Fetch Backend Message</button>
-        <h2>Backend says: {backendMessage}</h2>
+        <h1 className="app-title">Welcome to MeBook</h1>
+        <SectionBar />
+        <GetProfiles />
       </div>
-      {/* ...existing code... */}
     </>
   );
 }
